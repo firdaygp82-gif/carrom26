@@ -1,0 +1,2215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrom Board Pro Scorecard (Offline Ready)</title>
+  <style>
+/* ==========================================================================
+   100% OFFLINE SELF-CONTAINED CSS (ZERO EXTERNAL DEPENDENCIES)
+   ========================================================================== */
+:root {
+  --wood-950: #1a0f08;
+  --wood-900: #2a180d;
+  --wood-800: #3e2414;
+  --wood-700: #5a351e;
+  --wood-600: #78482a;
+  --board-light: #fbf3e4;
+  --board-surface: #f5e6ca;
+  --board-dark: #e6cfa4;
+  --board-border: #cfa96e;
+  --queen-500: #c81e32;
+  --queen-600: #9f1324;
+  --emerald-700: #15803d;
+  --emerald-600: #16a34a;
+  --amber-300: #fcd34d;
+  --amber-400: #fbbf24;
+  --amber-500: #f59e0b;
+  --text-main: #1c1917;
+  --text-muted: #57534e;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 24px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text-main);
+  background-color: var(--wood-950);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(120, 72, 42, 0.35) 0%, transparent 72%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 2px, transparent 2px, transparent 8px);
+  padding: 12px 10px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.45;
+}
+
+/* Outer Rosewood Frame */
+.wood-frame {
+  width: 100%;
+  max-width: 960px;
+  background: linear-gradient(145deg, #4b2c19 0%, #2a170c 100%);
+  border: 2px solid rgba(154, 102, 64, 0.55);
+  border-radius: var(--radius-2xl);
+  padding: 12px;
+  box-shadow:
+    0 22px 55px rgba(0, 0, 0, 0.7),
+    inset 0 1px 1px rgba(255, 255, 255, 0.16),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.65);
+}
+
+@media (min-width: 640px) {
+  body { padding: 28px 20px 44px; }
+  .wood-frame { padding: 22px; }
+}
+
+/* Header Bar */
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 4px 16px;
+  color: #fffbeb;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #f0485c 0%, #c81e32 65%, #7a0c19 100%);
+  border: 2px solid #590711;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #fef3c7;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (min-width: 640px) {
+  .brand-title { font-size: 1.28rem; }
+}
+
+.offline-pill {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(22, 163, 74, 0.22);
+  color: #86efac;
+  border: 1px solid rgba(134, 239, 172, 0.4);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.brand-subtitle {
+  font-size: 0.78rem;
+  color: rgba(254, 243, 199, 0.82);
+  margin-top: 2px;
+}
+
+.brand-subtitle strong {
+  color: var(--amber-300);
+}
+
+/* Toolbar Buttons */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .toolbar { width: auto; }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  user-select: none;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-voice {
+  background: linear-gradient(135deg, var(--queen-500), var(--queen-600));
+  color: #ffffff;
+  border-color: rgba(252, 165, 165, 0.35);
+  box-shadow: 0 4px 12px rgba(127, 29, 29, 0.5);
+  flex: 1 1 auto;
+}
+
+@media (min-width: 640px) {
+  .btn-voice { flex: 0 1 auto; }
+}
+
+.btn-voice:hover:not(:disabled) {
+  background: linear-gradient(135deg, #dc2626, var(--queen-600));
+}
+
+.btn-add-game {
+  background: linear-gradient(135deg, #d97706, #b45309);
+  color: #ffffff;
+  border-color: rgba(253, 224, 71, 0.35);
+  box-shadow: 0 4px 12px rgba(120, 53, 15, 0.45);
+}
+
+.btn-add-game:hover:not(:disabled) {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #1c1917;
+}
+
+.btn-dark {
+  background: rgba(26, 15, 8, 0.88);
+  color: #fde68a;
+  border-color: rgba(154, 102, 64, 0.55);
+}
+
+.btn-dark:hover:not(:disabled) {
+  background: var(--wood-700);
+}
+
+.btn-danger-outline {
+  background: rgba(127, 29, 29, 0.28);
+  color: #fecaca;
+  border-color: rgba(248, 113, 113, 0.45);
+}
+
+.btn-danger-outline:hover:not(:disabled) {
+  background: rgba(185, 28, 28, 0.55);
+  color: #ffffff;
+}
+
+.auto-voice-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(26, 15, 8, 0.85);
+  border: 1px solid rgba(154, 102, 64, 0.55);
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #fef3c7;
+  cursor: pointer;
+  user-select: none;
+}
+
+.auto-voice-label input {
+  accent-color: var(--amber-500);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+@keyframes pulseVoice {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+.speaking-pulse {
+  animation: pulseVoice 1s infinite ease-in-out;
+}
+
+/* Inner Carrom Board Playing Surface */
+.carrom-surface {
+  background-color: #f8edd8;
+  background-image:
+    radial-gradient(circle at center, rgba(200, 30, 50, 0.05) 0%, transparent 62%),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.45), rgba(213, 184, 135, 0.22));
+  border: 2px solid var(--board-border);
+  border-radius: var(--radius-xl);
+  padding: 14px;
+  position: relative;
+  box-shadow: inset 0 2px 12px rgba(62, 36, 20, 0.25);
+}
+
+@media (min-width: 640px) {
+  .carrom-surface { padding: 24px; }
+}
+
+/* Corner Pockets */
+.pocket {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2f2f2f, #090909);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9), 0 1px 1px rgba(255, 255, 255, 0.3);
+  position: absolute;
+  display: none;
+}
+@media (min-width: 640px) {
+  .pocket { display: block; }
+  .pocket-tl { top: 10px; left: 10px; }
+  .pocket-tr { top: 10px; right: 10px; }
+  .pocket-bl { bottom: 10px; left: 10px; }
+  .pocket-br { bottom: 10px; right: 10px; }
+}
+
+/* Carrom Coins */
+.coin {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.coin-sm { width: 13px; height: 13px; }
+.coin-white {
+  background: radial-gradient(circle at 30% 30%, #ffffff 0%, #e7d7b9 70%, #c7b089 100%);
+  border: 2px solid #b69a6b;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.22), inset 0 0 0 2px rgba(255, 255, 255, 0.6);
+}
+.coin-black {
+  background: radial-gradient(circle at 30% 30%, #4d4d4d 0%, #222222 70%, #0d0d0d 100%);
+  border: 2px solid #000000;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.32), inset 0 0 0 2px rgba(255, 255, 255, 0.14);
+}
+
+/* Toast Notification */
+.toast-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+  border: 1px solid transparent;
+}
+.toast-banner.show { display: flex; }
+.toast-info { background: #fef3c7; border-color: #fcd34d; color: #78350f; }
+.toast-success { background: #dcfce7; border-color: #86efac; color: #14532d; }
+.toast-error { background: #fee2e2; border-color: #fca5a5; color: #7f1d1d; }
+
+/* Card Containers */
+.card-box {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid var(--board-border);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 6px rgba(62, 36, 20, 0.06);
+}
+
+.setup-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.section-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--wood-800);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #fde68a;
+  color: var(--wood-900);
+}
+
+.helper-text {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Add Player Form */
+.player-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+@media (min-width: 640px) {
+  .player-form { width: auto; }
+}
+
+.text-input {
+  flex: 1;
+  min-width: 170px;
+  padding: 10px 13px;
+  border-radius: 11px;
+  background: var(--board-light);
+  border: 1px solid var(--board-border);
+  font-size: 1rem; /* 16px prevents Android Chrome auto-zoom */
+  font-weight: 600;
+  color: var(--text-main);
+  outline: none;
+}
+.text-input:focus {
+  border-color: var(--wood-600);
+  box-shadow: 0 0 0 3px rgba(120, 72, 42, 0.18);
+}
+.text-input:disabled {
+  background: #ece5d8;
+  color: #78716c;
+}
+
+.btn-primary-wood {
+  background: var(--wood-800);
+  color: #fffbeb;
+  padding: 10px 16px;
+}
+.btn-primary-wood:hover:not(:disabled) {
+  background: var(--wood-700);
+}
+
+/* 2-Player Score Summary Grid */
+.players-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(207, 169, 110, 0.55);
+}
+
+.player-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--board-light);
+  border: 1px solid var(--board-border);
+  border-radius: 12px;
+  padding: 10px 11px;
+  min-width: 0;
+}
+
+.player-slot-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.slot-label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.slot-name {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--wood-900);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.slot-name.empty {
+  color: #a8a29e;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.slot-score-box {
+  text-align: right;
+  flex-shrink: 0;
+}
+.slot-score-label {
+  font-size: 0.64rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.slot-score-val {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--wood-800);
+  line-height: 1.1;
+}
+
+/* Active Status / Starter Banner */
+.status-banner {
+  background: var(--wood-800);
+  color: #fffbeb;
+  border-radius: 16px;
+  padding: 13px 15px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 4px 14px rgba(42, 24, 13, 0.25);
+}
+
+.status-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.round-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(245, 158, 11, 0.2);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  color: var(--amber-300);
+  font-family: Georgia, serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.phase-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(252, 211, 77, 0.9);
+}
+
+.starter-text {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.starter-highlight {
+  color: var(--amber-300);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.rule-chip {
+  background: rgba(26, 15, 8, 0.82);
+  border: 1px solid rgba(154, 102, 64, 0.5);
+  padding: 6px 11px;
+  border-radius: 10px;
+  font-size: 0.74rem;
+  color: #fde68a;
+  font-weight: 600;
+}
+
+/* Winner Celebration Banner */
+.winner-banner {
+  display: none;
+  background: linear-gradient(135deg, #f59e0b 0%, #eab308 50%, #d97706 100%);
+  color: var(--wood-950);
+  border: 2px solid #fef08a;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 10px 25px rgba(180, 83, 9, 0.35);
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.winner-banner.show { display: flex; }
+
+.winner-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.trophy-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--wood-900);
+  color: var(--amber-400);
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.win-reason {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+}
+
+.win-headline {
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.win-subtext {
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+/* Tables (Current Scorecard & Winners History Table) */
+.table-wrapper {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--board-border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(62, 36, 20, 0.07);
+}
+
+.table-top-bar {
+  background: var(--wood-800);
+  color: #fef3c7;
+  padding: 12px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--wood-600);
+}
+
+.table-top-title {
+  font-family: Georgia, serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.table-top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.86rem;
+}
+
+thead tr {
+  background: var(--wood-900);
+  color: #fef3c7;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+th, td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(207, 169, 110, 0.55);
+}
+
+th.text-center, td.text-center { text-align: center; }
+th.text-right, td.text-right { text-align: right; }
+
+tbody tr.completed-row {
+  background: rgba(255, 255, 255, 0.65);
+}
+tbody tr.completed-row:hover {
+  background: rgba(254, 243, 199, 0.55);
+}
+
+tbody tr.active-row {
+  background: rgba(254, 243, 199, 0.9);
+  border-top: 2px solid var(--amber-500);
+  border-bottom: 2px solid var(--amber-500);
+}
+
+tfoot tr {
+  background: var(--board-dark);
+  border-top: 2px solid var(--wood-700);
+  font-weight: 800;
+  color: var(--wood-900);
+}
+
+.starter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.starter-p1 {
+  background: #fef3c7;
+  color: var(--wood-900);
+  border: 1px solid #f59e0b;
+}
+.starter-p2 {
+  background: #292524;
+  color: #fef3c7;
+}
+
+/* Mobile-friendly player label inside each score cell (hidden on desktop) */
+.mobile-player-tag {
+  display: none;
+}
+
+.score-input {
+  width: 82px;
+  text-align: center;
+  font-size: 1.05rem; /* Prevents Android zoom & easy to read */
+  font-weight: 800;
+  padding: 9px 6px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 2px solid rgba(120, 72, 42, 0.6);
+  color: var(--text-main);
+  outline: none;
+}
+.score-input:focus {
+  border-color: var(--queen-500);
+  background: #fffbeb;
+  box-shadow: 0 0 0 3px rgba(200, 30, 50, 0.18);
+}
+.score-input::-webkit-inner-spin-button,
+.score-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.score-input { -moz-appearance: textfield; }
+
+.btn-save-round {
+  background: var(--emerald-700);
+  color: #ffffff;
+  padding: 10px 14px;
+  font-size: 0.84rem;
+}
+.btn-save-round:hover {
+  background: var(--emerald-600);
+}
+
+.status-recorded {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #15803d;
+  background: #dcfce7;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.winner-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.78rem;
+}
+
+.empty-cell {
+  padding: 24px 14px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   RESPONSIVE MOBILE WRAPPING (ANDROID PHONES < 640px)
+   Converts wide scorecard & winners rows into stacked 2-column touch cards
+   ========================================================================== */
+@media (max-width: 899px) {
+  #currentScorecardSection .table-scroll {
+    overflow-x: visible;
+  }
+
+  #currentScorecardSection table,
+  #currentScorecardSection tbody,
+  #currentScorecardSection tfoot {
+    display: block;
+    width: 100%;
+  }
+
+  #currentScorecardSection thead {
+    display: none;
+  }
+
+  /* Empty state cell */
+  #currentScorecardSection tbody tr.empty-row {
+    display: block;
+  }
+  #currentScorecardSection tbody tr.empty-row td {
+    display: block;
+    width: 100%;
+  }
+
+  /* Stacked Card Layout for Each Round Row */
+  #currentScorecardSection tbody tr.round-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 12px;
+    border-bottom: 2px solid rgba(207, 169, 110, 0.7);
+  }
+
+  #currentScorecardSection tbody tr.round-row td {
+    border: none;
+    padding: 0;
+    text-align: left;
+  }
+
+  /* Row 1 Left: Round Number */
+  #currentScorecardSection tbody tr.round-row td.col-round {
+    grid-column: 1 / 2;
+    display: flex;
+    align-items: center;
+    font-size: 0.96rem;
+  }
+
+  /* Row 1 Right: Starter Badge */
+  #currentScorecardSection tbody tr.round-row td.col-starter {
+    grid-column: 2 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  /* Row 2 Left & Right: Player 1 & Player 2 Score Boxes */
+  #currentScorecardSection tbody tr.round-row td.col-p1,
+  #currentScorecardSection tbody tr.round-row td.col-p2 {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid var(--board-border);
+    border-radius: 12px;
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .mobile-player-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--wood-800);
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .score-input {
+    width: 100%;
+    max-width: 125px;
+    padding: 10px 8px;
+    font-size: 1.15rem;
+  }
+
+  .recorded-score-val {
+    font-size: 1.2rem !important;
+    color: var(--wood-900);
+  }
+
+  /* Row 3 Full Width: End Round Action Button or Recorded Pill */
+  #currentScorecardSection tbody tr.round-row td.col-action {
+    grid-column: 1 / -1;
+    margin-top: 2px;
+  }
+
+  #currentScorecardSection tbody tr.round-row td.col-action .btn-save-round {
+    width: 100%;
+    padding: 12px;
+    font-size: 0.92rem;
+    border-radius: 12px;
+  }
+
+  #currentScorecardSection tbody tr.round-row td.col-action .status-recorded {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 6px;
+  }
+
+  /* Responsive Cumulative Footer */
+  #currentScorecardSection tfoot tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  #currentScorecardSection tfoot td {
+    border: none;
+    padding: 0;
+  }
+
+  #currentScorecardSection tfoot td.foot-label-cell {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(120, 72, 42, 0.25);
+    padding-bottom: 6px;
+  }
+
+  #currentScorecardSection tfoot td.foot-p1-cell,
+  #currentScorecardSection tfoot td.foot-p2-cell {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(120, 72, 42, 0.35);
+    border-radius: 10px;
+    padding: 7px 10px;
+    text-align: center;
+  }
+
+  #currentScorecardSection tfoot td.foot-status-cell {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding-top: 2px;
+  }
+
+  /* Winners History Mobile Cards */
+  #winnersHistorySection .table-scroll {
+    overflow-x: visible;
+  }
+
+  #winnersHistorySection table,
+  #winnersHistorySection tbody {
+    display: block;
+    width: 100%;
+  }
+
+  #winnersHistorySection thead {
+    display: none;
+  }
+
+  #winnersHistorySection tbody tr.empty-row {
+    display: block;
+  }
+
+  #winnersHistorySection tbody tr.empty-row td {
+    display: block;
+    width: 100%;
+  }
+
+  #winnersHistorySection tbody tr.completed-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 12px;
+    border-bottom: 2px solid rgba(207, 169, 110, 0.7);
+  }
+
+  #winnersHistorySection tbody tr.completed-row td {
+    border: none;
+    padding: 0;
+    text-align: left;
+  }
+
+  #winnersHistorySection tbody tr.completed-row td:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+
+.board-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  padding-top: 4px;
+}
+
+/* ==========================================================================
+   PRINT STYLESHEET (FORMATS WINNERS TABLE CLEANLY FOR PAPER / PDF)
+   ========================================================================== */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+  }
+  .wood-frame {
+    background: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  .carrom-surface {
+    background: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  .toolbar,
+  .pocket,
+  .toast-banner,
+  #setupSection,
+  #statusBanner,
+  .table-top-actions,
+  .board-footer,
+  .offline-pill,
+  #currentScorecardSection {
+    display: none !important;
+  }
+  .app-header {
+    color: #000000 !important;
+    border-bottom: 2px solid #000000;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+  .brand-title {
+    color: #000000 !important;
+    font-size: 1.5rem !important;
+  }
+  .brand-subtitle {
+    color: #333333 !important;
+  }
+  .brand-logo {
+    display: none !important;
+  }
+  #winnersHistorySection {
+    display: block !important;
+    border: 1px solid #000000 !important;
+    box-shadow: none !important;
+  }
+  .table-top-bar {
+    background: #f3f4f6 !important;
+    color: #000000 !important;
+    border-bottom: 2px solid #000000 !important;
+  }
+  thead tr {
+    background: #e5e7eb !important;
+    color: #000000 !important;
+  }
+  th, td {
+    border: 1px solid #9ca3af !important;
+    color: #000000 !important;
+  }
+  .winner-chip {
+    background: transparent !important;
+    border: 1px solid #000000 !important;
+    color: #000000 !important;
+  }
+}
+
+/* Starter, red coin and edit controls */
+.col-round { font-weight: 800; color: var(--wood-900); }
+.recorded-score-val { font-weight: 800; font-size: 0.98rem; }
+.pick { display: inline-flex; flex-direction: column; gap: 2px; font-size: 0.7rem; font-weight: 700; color: var(--wood-800); }
+.pick-select { font: inherit; font-size: 0.85rem; padding: 7px 6px; border-radius: 8px; max-width: 140px; background: #fff; color: var(--text-main); border: 2px solid rgba(120, 72, 42, 0.6); }
+.queen-tag { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.82rem; }
+.queen-dot { width: 13px; height: 13px; border-radius: 50%; background: #c81e32; border: 2px solid #7a0c19; }
+.queen-none { font-size: 0.74rem; color: var(--text-muted); }
+.row-actions { display: flex; gap: 6px; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
+.btn-edit { background: #fff; color: var(--wood-900); border-color: rgba(120, 72, 42, 0.6); padding: 6px 12px; font-size: 0.78rem; }
+.foot-queen-cell { font-size: 0.78rem; font-weight: 700; }
+@media (max-width: 899px) {
+  #currentScorecardSection tbody tr.round-row td.col-queen,
+  #currentScorecardSection tfoot td.foot-queen-cell { grid-column: 1 / -1; text-align: center; }
+  .pick-select { max-width: 150px; }
+  .row-actions { justify-content: center; }
+  .row-actions .btn { flex: 1; }
+}
+
+.red-pick { border: 0; display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.red-pick legend { margin: 0 auto 4px; font-size: 0.72rem; font-weight: 700; }
+.red-opt { display: inline-flex; align-items: center; gap: 5px; padding: 8px 10px; border: 1px solid rgba(120,72,42,0.5); border-radius: 10px; background: #fff; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+.red-opt[hidden] { display: none; }
+.red-opt input { accent-color: #c81e32; width: 16px; height: 16px; }
+@media (max-width: 899px) {
+  #currentScorecardSection tbody tr.round-row td.col-p1,
+  #currentScorecardSection tbody tr.round-row td.col-p2 { grid-column: 1 / -1; }
+  #currentScorecardSection tfoot td.foot-queen-cell { order: 1; }
+  #currentScorecardSection tfoot td.foot-status-cell { order: 2; }
+}
+
+.red-check { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+.red-check input { accent-color: #c81e32; width: 20px; height: 20px; }
+.red-check.off { opacity: 0.4; cursor: not-allowed; }
+@media (max-width: 899px) {
+  #currentScorecardSection tbody tr.round-row td.col-p1 { grid-column: 1; }
+  #currentScorecardSection tbody tr.round-row td.col-p2 { grid-column: 2; }
+}
+
+.score-line { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.score-line .red-check { margin-top: 0; white-space: nowrap; }
+@media (max-width: 899px) {
+  #currentScorecardSection tbody tr.round-row td.col-p1,
+  #currentScorecardSection tbody tr.round-row td.col-p2 { grid-column: 1 / -1; }
+  .score-line .score-input { width: 100px; }
+}
+
+.red-pick[hidden] { display: none; }
+#currentScorecardSection tbody td { vertical-align: middle; }
+@media (min-width: 900px) {
+  #currentScorecardSection .pick-label { display: none; }
+  #currentScorecardSection .score-input, #currentScorecardSection .pick-select { height: 46px; }
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  #currentScorecardSection tbody tr.round-row td.col-p1 { grid-column: 1; }
+  #currentScorecardSection tbody tr.round-row td.col-p2 { grid-column: 2; }
+}
+</style>
+</head>
+<body>
+
+  <div class="wood-frame">
+    <!-- Top Header & Controls -->
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fef3c7" stroke-width="2">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 3v2M12 19v2M3 12h2M19 12h2"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">
+            <span>CARROM BOARD SCORECARD</span>
+            <span class="offline-pill">● Offline Ready</span>
+          </h1>
+          <p class="brand-subtitle">
+            Game #<span id="headerGameNumber">1</span> • 2 Opponents • Max 8 Rounds (+1 Tie-Breaker) • Target 25 Pts • <strong>Highest Score Wins</strong>
+          </p>
+        </div>
+      </div>
+
+      <!-- Action Toolbar -->
+      <div class="toolbar">
+        <label class="auto-voice-label" title="Automatically read round starter and points after each round">
+          <input type="checkbox" id="autoVoiceToggle" checked />
+          <span>Auto-Voice</span>
+        </label>
+
+        <button type="button" id="voiceReadBtn" class="btn btn-voice">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"></path>
+          </svg>
+          <span id="voiceBtnText">Voice Read Score</span>
+        </button>
+        <button type="button" id="voicePauseBtn" class="btn btn-voice" disabled>Pause</button>
+        <button type="button" id="voiceStopBtn" class="btn btn-voice" disabled>Stop</button>
+
+        <button type="button" id="addGameBtn" class="btn btn-add-game" title="Start a new game while keeping the Winners History Table">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+          </svg>
+          <span>Add Game</span>
+        </button>
+
+        <button type="button" id="printWinnersBtn" class="btn btn-dark" title="Print the Completed Games Winners Table">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>Print</span>
+        </button>
+
+        <button type="button" id="cleanRecordBtn" class="btn btn-danger-outline" title="Clear all saved games, winners history, and current board">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2m-9 0l1 14h8l1-14"></path>
+          </svg>
+          <span>Clean</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Carrom Board Surface -->
+    <main class="carrom-surface">
+      <div class="pocket pocket-tl"></div>
+      <div class="pocket pocket-tr"></div>
+      <div class="pocket pocket-bl"></div>
+      <div class="pocket pocket-br"></div>
+
+      <!-- Toast Message Banner -->
+      <div id="toastBanner" class="toast-banner toast-info" role="status">
+        <div>
+          <span id="toastIcon">ℹ️</span>
+          <span id="toastMessage">Ready</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" id="undoCleanBtn" style="display:none;background:#1c1917;color:#fef3c7;border:none;border-radius:8px;padding:4px 10px;font-size:0.76rem;font-weight:700;cursor:pointer;">Undo</button>
+          <button type="button" id="closeToastBtn" style="background:none;border:none;font-weight:800;cursor:pointer;color:inherit;">✕</button>
+        </div>
+      </div>
+
+      <!-- SECTION 1: Opponents Setup (2 Players Only) -->
+      <section id="setupSection" class="card-box" aria-label="Opponents Setup">
+        <div class="setup-header">
+          <div>
+            <h2 class="section-title">
+              <span>Game #<span id="setupGameNum">1</span> Opponents</span>
+              <span id="playerCountBadge" class="badge-pill">0 / 2 Players</span>
+            </h2>
+            <p class="helper-text">Add 2 opponents to start Round 1 automatically.</p>
+          </div>
+
+          <form id="addPlayerForm" class="player-form">
+            <input
+              type="text"
+              id="playerNameInput"
+              class="text-input"
+              maxlength="24"
+              placeholder="Enter Player 1 Name..."
+              autocomplete="off"
+            />
+            <button type="submit" id="addPlayerBtn" class="btn btn-primary-wood">
+              <span>+ Add</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="players-grid">
+          <div class="player-slot">
+            <div class="player-slot-left">
+              <span class="coin coin-white" title="White Coins"></span>
+              <div style="min-width:0;">
+                <div class="slot-label">Player 1</div>
+                <div id="p1DisplayName" class="slot-name empty">Waiting...</div>
+              </div>
+            </div>
+            <div class="slot-score-box">
+              <div class="slot-score-label">Total</div>
+              <div id="p1TotalBadge" class="slot-score-val">0</div>
+            </div>
+          </div>
+
+          <div class="player-slot">
+            <div class="player-slot-left">
+              <span class="coin coin-black" title="Black Coins"></span>
+              <div style="min-width:0;">
+                <div class="slot-label">Player 2</div>
+                <div id="p2DisplayName" class="slot-name empty">Waiting...</div>
+              </div>
+            </div>
+            <div class="slot-score-box">
+              <div class="slot-score-label">Total</div>
+              <div id="p2TotalBadge" class="slot-score-val">0</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Active Round & Starter Status Banner -->
+      <section id="statusBanner" class="status-banner">
+        <div class="status-left">
+          <div id="currentRoundBadge" class="round-badge">R1</div>
+          <div>
+            <div id="matchPhaseLabel" class="phase-label">Setup Phase</div>
+            <div id="starterAnnouncement" class="starter-text">Add 2 opponents above to begin Round 1</div>
+          </div>
+        </div>
+        <div class="rule-chip">
+          Round Pts: <strong>0 – 25</strong>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Winner Celebration Card -->
+      <section id="winnerBanner" class="winner-banner" aria-live="polite">
+        <div class="winner-info">
+          <div class="trophy-circle">🏆</div>
+          <div>
+            <div id="winReasonText" class="win-reason">Game Completed</div>
+            <div id="winnerHeadline" class="win-headline">Winner Announced!</div>
+            <div id="winnerSubtext" class="win-subtext">Highest points wins the game.</div>
+          </div>
+        </div>
+        <button type="button" id="bannerAddGameBtn" class="btn btn-primary-wood" style="padding:11px 18px;width:100%;max-width:240px;">
+          + Add Game (Next Match)
+        </button>
+      </section>
+
+      <!-- SECTION 4: Current Game Round-by-Round Scorecard Table -->
+      <section id="currentScorecardSection" class="table-wrapper" aria-label="Current Game Scorecard">
+        <div class="table-top-bar">
+          <div class="table-top-title">
+            <span>🎯 Game #<span id="tableGameNum">1</span> — Round Scorecard</span>
+          </div>
+          <div id="roundCapLabel" style="font-size:0.75rem;color:#fde68a;">
+            Up to 8 rounds (+1 tie-breaker)
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Round</th>
+                <th>Starts Round</th>
+                <th class="text-center">
+                  <span class="coin coin-sm coin-white" style="vertical-align:middle;margin-right:5px;"></span>
+                  <span id="thPlayer1">Player 1</span>
+                </th>
+                <th class="text-center">
+                  <span class="coin coin-sm coin-black" style="vertical-align:middle;margin-right:5px;"></span>
+                  <span id="thPlayer2">Player 2</span>
+                </th>
+                <th class="text-right">Action / Status</th>
+              </tr>
+            </thead>
+            <tbody id="scoreTableBody">
+              <tr class="empty-row">
+                <td colspan="5" class="empty-cell">
+                  <strong>Scorecard Ready</strong><br />
+                  <span style="font-size:0.78rem;">Add Player 1 and Player 2 above to generate Round 1.</span>
+                </td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2" class="foot-label-cell">
+                  <span>Cumulative Total <span style="font-weight:500;font-size:0.75rem;">(Highest Wins)</span></span>
+                </td>
+                <td class="text-center foot-p1-cell" style="font-size:1.05rem;">
+                  <span class="mobile-player-tag" id="footP1Name">Player 1</span>
+                  <div id="footTotal1">0</div>
+                  <small id="footRed1"></small>
+                </td>
+                <td class="text-center foot-p2-cell" style="font-size:1.05rem;">
+                  <span class="mobile-player-tag" id="footP2Name">Player 2</span>
+                  <div id="footTotal2">0</div>
+                  <small id="footRed2"></small>
+                </td>
+                <td class="text-right foot-status-cell" style="font-size:0.78rem;" id="footStatus">0 / 8 Rounds</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Completed Games / Winners History Table (Printable) -->
+      <section id="winnersHistorySection" class="table-wrapper" aria-label="Winners History Table">
+        <div class="table-top-bar">
+          <div class="table-top-title">
+            <span>🏆 Winners Table</span>
+            <span id="winnersCountBadge" class="badge-pill">0 Games</span>
+          </div>
+          <div class="table-top-actions">
+            <button type="button" id="tableAddGameBtn" class="btn btn-add-game" style="padding:7px 12px;font-size:0.76rem;">
+              + Add Game
+            </button>
+            <button type="button" id="tablePrintBtn" class="btn btn-dark" style="padding:7px 12px;font-size:0.76rem;">
+              🖨️ Print
+            </button>
+            <button type="button" id="tableCleanBtn" class="btn btn-danger-outline" style="padding:7px 12px;font-size:0.76rem;">
+              🗑️ Clean
+            </button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Game #</th>
+                <th>Completed Time</th>
+                <th>Winner (Highest Pts)</th>
+                <th class="text-center">Winner Score</th>
+                <th>Opponent</th>
+                <th class="text-center">Opponent Score</th>
+                <th class="text-center">Rounds</th>
+                <th>Win Condition</th>
+              </tr>
+            </thead>
+            <tbody id="winnersTableBody">
+              <tr class="empty-row">
+                <td colspan="8" class="empty-cell">
+                  No completed games yet. Finish 8 rounds or reach 25 points to record a winner here.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="board-footer">
+        <div><strong>Offline Storage:</strong> Saved locally in Chrome.</div>
+        <div><strong>Victory Rule:</strong> First to <strong>25+ pts</strong> or <strong>Round 8</strong> (1 tie-breaker round if tied) → Highest total wins.</div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'carrom_board_offline_state_v2';
+  const MAX_PLAYERS = 2;
+  const MAX_ROUNDS = 8;
+  const MIN_ROUND_POINTS = 0;
+  const MAX_ROUND_POINTS = 25;
+  const TARGET_END_POINTS = 25;
+
+  let state = {
+    gameNumber: 1,
+    players: [],
+    rounds: [],
+    isGameOver: false,
+    tieBreakerUsed: false,
+    winnerText: '',
+    winReason: '',
+    winnerSubtext: '',
+    winnersHistory: []
+  };
+
+  const headerGameNumber = document.getElementById('headerGameNumber');
+  const setupGameNum = document.getElementById('setupGameNum');
+  const tableGameNum = document.getElementById('tableGameNum');
+  const roundCapLabel = document.getElementById('roundCapLabel');
+
+  const addPlayerForm = document.getElementById('addPlayerForm');
+  const playerNameInput = document.getElementById('playerNameInput');
+  const addPlayerBtn = document.getElementById('addPlayerBtn');
+  const playerCountBadge = document.getElementById('playerCountBadge');
+
+  const p1DisplayName = document.getElementById('p1DisplayName');
+  const p2DisplayName = document.getElementById('p2DisplayName');
+  const p1TotalBadge = document.getElementById('p1TotalBadge');
+  const p2TotalBadge = document.getElementById('p2TotalBadge');
+
+  const thPlayer1 = document.getElementById('thPlayer1');
+  const thPlayer2 = document.getElementById('thPlayer2');
+  const footP1Name = document.getElementById('footP1Name');
+  const footP2Name = document.getElementById('footP2Name');
+  const scoreTableBody = document.getElementById('scoreTableBody');
+  const footTotal1 = document.getElementById('footTotal1');
+  const footTotal2 = document.getElementById('footTotal2');
+  const footStatus = document.getElementById('footStatus');
+
+  const currentRoundBadge = document.getElementById('currentRoundBadge');
+  const matchPhaseLabel = document.getElementById('matchPhaseLabel');
+  const starterAnnouncement = document.getElementById('starterAnnouncement');
+
+  const winnerBanner = document.getElementById('winnerBanner');
+  const winReasonText = document.getElementById('winReasonText');
+  const winnerHeadline = document.getElementById('winnerHeadline');
+  const winnerSubtext = document.getElementById('winnerSubtext');
+
+  const winnersCountBadge = document.getElementById('winnersCountBadge');
+  const winnersTableBody = document.getElementById('winnersTableBody');
+
+  const voiceReadBtn = document.getElementById('voiceReadBtn');
+  const voiceBtnText = document.getElementById('voiceBtnText');
+  const autoVoiceToggle = document.getElementById('autoVoiceToggle');
+
+  const addGameBtn = document.getElementById('addGameBtn');
+  const bannerAddGameBtn = document.getElementById('bannerAddGameBtn');
+  const tableAddGameBtn = document.getElementById('tableAddGameBtn');
+
+  const printWinnersBtn = document.getElementById('printWinnersBtn');
+  const tablePrintBtn = document.getElementById('tablePrintBtn');
+
+  const cleanRecordBtn = document.getElementById('cleanRecordBtn');
+  const tableCleanBtn = document.getElementById('tableCleanBtn');
+
+  const toastBanner = document.getElementById('toastBanner');
+  const toastIcon = document.getElementById('toastIcon');
+  const toastMessage = document.getElementById('toastMessage');
+  const undoCleanBtn = document.getElementById('undoCleanBtn');
+  const closeToastBtn = document.getElementById('closeToastBtn');
+
+  let toastTimer = null;
+  let editingRound = null;
+  let lastCleanedSnapshot = null;
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (err) {}
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          state = Object.assign(state, parsed);
+          if (!Array.isArray(state.players)) state.players = [];
+          if (!Array.isArray(state.rounds)) state.rounds = [];
+          if (!Array.isArray(state.winnersHistory)) state.winnersHistory = [];
+          if (typeof state.tieBreakerUsed !== 'boolean') {
+            state.tieBreakerUsed = state.rounds.length > MAX_ROUNDS;
+          }
+        }
+      }
+    } catch (err) {}
+  }
+
+  function showToast(message, type = 'info', allowUndo = false) {
+    clearTimeout(toastTimer);
+    toastBanner.className = 'toast-banner show';
+    if (type === 'error') {
+      toastBanner.classList.add('toast-error');
+      toastIcon.textContent = '⚠️';
+    } else if (type === 'success') {
+      toastBanner.classList.add('toast-success');
+      toastIcon.textContent = '✅';
+    } else {
+      toastBanner.classList.add('toast-info');
+      toastIcon.textContent = 'ℹ️';
+    }
+    toastMessage.textContent = message;
+    undoCleanBtn.style.display = allowUndo ? 'inline-block' : 'none';
+    toastTimer = setTimeout(() => {
+      toastBanner.classList.remove('show');
+      undoCleanBtn.style.display = 'none';
+    }, allowUndo ? 6500 : 4500);
+  }
+
+  closeToastBtn.addEventListener('click', () => {
+    toastBanner.classList.remove('show');
+    undoCleanBtn.style.display = 'none';
+  });
+
+  undoCleanBtn.addEventListener('click', () => {
+    if (!lastCleanedSnapshot) return;
+    state = JSON.parse(lastCleanedSnapshot);
+    lastCleanedSnapshot = null;
+    editingRound = null;
+    saveState();
+    render();
+    showToast('Previous game records restored.', 'info', false);
+  });
+
+  function getTotals() {
+    let p1Total = 0;
+    let p2Total = 0;
+    for (const r of state.rounds) {
+      if (r.completed) {
+        p1Total += Number(r.p1Score || 0);
+        p2Total += Number(r.p2Score || 0);
+      }
+    }
+    return { p1Total, p2Total };
+  }
+
+  function speakStatus(prefix = '') {
+    if (!('speechSynthesis' in window)) {
+      showToast('Voice is not available in this viewer. Open this page in the Chrome app.', 'error');
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    let text = prefix ? prefix + ' ' : '';
+
+    if (state.players.length < MAX_PLAYERS) {
+      const needed = MAX_PLAYERS - state.players.length;
+      text += `Game ${state.gameNumber}. Please add ${needed} more player${needed > 1 ? 's' : ''} to start.`;
+    } else {
+      const p1 = state.players[0].name;
+      const p2 = state.players[1].name;
+      const { p1Total, p2Total } = getTotals();
+
+      if (state.isGameOver) {
+        text += `Game ${state.gameNumber} complete! ${state.winnerText}. Final score: ${p1} has ${p1Total} points, and ${p2} has ${p2Total} points.`;
+      } else {
+        const activeRound = state.rounds[state.rounds.length - 1];
+        const starterName = state.players[activeRound.starterIndex].name;
+        const roundLabel = activeRound.roundNum > MAX_ROUNDS
+          ? `Tie-breaker Round ${activeRound.roundNum}`
+          : `Round ${activeRound.roundNum}`;
+        text += `Game ${state.gameNumber}, ${roundLabel}. ${starterName} starts this round. Current score: ${p1} has ${p1Total} points, and ${p2} has ${p2Total} points.`;
+      }
+    }
+
+    voiceParts = text.match(/[^.!?]+[.!?]*\s*/g) || [text];
+    voiceIndex = 0;
+    voicePaused = false;
+    speakNext(++voiceRun);
+  }
+
+  // Pause is done sentence by sentence: Android Chrome's own pause() is unreliable
+  let voiceParts = [], voiceIndex = 0, voicePaused = false, voiceRun = 0;
+
+  function setVoiceButtons(active) {
+    const pauseBtn = document.getElementById('voicePauseBtn');
+    pauseBtn.disabled = !active;
+    pauseBtn.textContent = voicePaused ? 'Resume' : 'Pause';
+    document.getElementById('voiceStopBtn').disabled = !active;
+    voiceReadBtn.classList.toggle('speaking-pulse', active && !voicePaused);
+    voiceBtnText.textContent = active && !voicePaused ? 'Reading...' : 'Voice Read Score';
+  }
+
+  function speakNext(run) {
+    if (run !== voiceRun) return;
+    if (voiceIndex >= voiceParts.length) { stopVoice(); return; }
+    const utterance = new SpeechSynthesisUtterance(voiceParts[voiceIndex]);
+    utterance.rate = 0.98;
+    utterance.onend = () => {
+      if (run !== voiceRun) return;
+      voiceIndex++;
+      speakNext(run);
+    };
+    utterance.onerror = () => { if (run === voiceRun) stopVoice(); };
+    setVoiceButtons(true);
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function stopVoice() {
+    voiceRun++;
+    voicePaused = false;
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    setVoiceButtons(false);
+  }
+
+  document.getElementById('voicePauseBtn').addEventListener('click', () => {
+    if (voicePaused) {
+      voicePaused = false;
+      speakNext(++voiceRun);
+    } else {
+      voicePaused = true;
+      voiceRun++;
+      window.speechSynthesis.cancel();
+      setVoiceButtons(true);
+    }
+  });
+  document.getElementById('voiceStopBtn').addEventListener('click', stopVoice);
+
+  voiceReadBtn.addEventListener('click', () => speakStatus());
+
+  addPlayerForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    if (state.players.length >= MAX_PLAYERS) {
+      showToast('Maximum 2 opponents allowed per game.', 'error');
+      return;
+    }
+
+    const rawName = playerNameInput.value.trim();
+    if (!rawName) {
+      showToast('Please enter a player name.', 'error');
+      playerNameInput.focus();
+      return;
+    }
+
+    if (state.players.some(p => p.name.toLowerCase() === rawName.toLowerCase())) {
+      showToast('Please enter a different name for Player 2.', 'error');
+      playerNameInput.focus();
+      return;
+    }
+
+    state.players.push({
+      id: state.players.length + 1,
+      name: rawName
+    });
+
+    playerNameInput.value = '';
+
+    if (state.players.length === MAX_PLAYERS) {
+      createNextRound();
+      saveState();
+      render();
+      showToast(`Game #${state.gameNumber} started! ${state.players[0].name} starts Round 1.`, 'success');
+      if (autoVoiceToggle.checked) {
+        speakStatus('Match started.');
+      }
+    } else {
+      saveState();
+      render();
+      showToast(`${rawName} added as Player 1. Add 1 more opponent to begin.`, 'info');
+      playerNameInput.focus();
+    }
+  });
+
+  function createNextRound() {
+    const nextRoundNum = state.rounds.length + 1;
+    const maxAllowedRound = state.tieBreakerUsed ? MAX_ROUNDS + 1 : MAX_ROUNDS;
+    if (nextRoundNum > maxAllowedRound || state.isGameOver) return;
+
+    const prev = state.rounds[state.rounds.length - 1];
+    const starterIndex = prev ? prev.starterIndex : 0;
+
+    state.rounds.push({
+      roundNum: nextRoundNum,
+      starterIndex: starterIndex,
+      p1Score: null,
+      p2Score: null,
+      queen: null,
+      completed: false
+    });
+  }
+
+  const MIN_RED_COIN_POINTS = 0; // any score can take the red coin
+
+  function refreshRedCoin() {
+    scoreTableBody.querySelectorAll('.red-pick').forEach(pick => {
+      const n = pick.dataset.round;
+      const boxes = [...scoreTableBody.querySelectorAll(`.red-radio[data-round="${n}"]`)];
+      const eligible = boxes.map((box, i) =>
+        Number(document.getElementById(`p${i + 1}-input-${n}`).value) >= MIN_RED_COIN_POINTS);
+      boxes.forEach((box, i) => { box.checked = eligible[i] && box.value === pick.dataset.want; });
+      boxes.forEach((box, i) => {
+        box.disabled = !eligible[i] || boxes[1 - i].checked;
+        box.parentElement.classList.toggle('off', box.disabled);
+      });
+    });
+  }
+
+  const redChoice = n => scoreTableBody.querySelector(`.red-radio[data-round="${n}"]:checked`);
+  const redValue = el => (el && el.checked ? Number(el.value) : null);
+
+  scoreTableBody.addEventListener('input', e => {
+    if (e.target.matches('.score-input')) refreshRedCoin();
+  });
+
+  function readScores(roundNum) {
+    const raw = [1, 2].map(n => document.getElementById(`p${n}-input-${roundNum}`).value.trim());
+    const vals = raw.map(Number);
+    const anyEligible = vals.some(v => v >= MIN_RED_COIN_POINTS);
+    if (anyEligible && !redChoice(roundNum)) {
+      showToast(`Select who took the red coin in Round ${roundNum}.`, 'error');
+      return null;
+    }
+    return vals;
+  }
+
+  function submitRoundScores(roundIndex) {
+    const round = state.rounds[roundIndex];
+    if (state.isGameOver || !round || round.completed) return;
+    if (editingRound !== null) {
+      showToast('Save or cancel your edit first.', 'error');
+      return;
+    }
+    const vals = readScores(round.roundNum);
+    if (!vals) return;
+    [round.p1Score, round.p2Score] = vals;
+    round.queen = redValue(redChoice(round.roundNum));
+    round.completed = true;
+    recalculate(`Round ${round.roundNum} saved.`);
+  }
+
+  function saveEdit(roundNum) {
+    const round = state.rounds.find(r => r.roundNum === roundNum);
+    const vals = readScores(roundNum);
+    if (!round || !vals) return;
+    [round.p1Score, round.p2Score] = vals;
+    scoreTableBody.querySelectorAll(`.pick-select[data-round="${roundNum}"]`).forEach(el => {
+      round[el.dataset.field] = el.value === '' ? null : Number(el.value);
+    });
+    round.queen = redValue(redChoice(roundNum));
+    editingRound = null;
+    recalculate(`Round ${roundNum} updated.`);
+  }
+
+  // Works out the game result from all recorded rounds (after a new score or an edit)
+  function recalculate(message) {
+    const pending = state.rounds.find(r => !r.completed);
+    state.rounds = state.rounds.filter(r => r.completed);
+
+    const last = state.winnersHistory[state.winnersHistory.length - 1];
+    let oldEntry = null;
+    if (state.isGameOver && last && last.gameNumber === state.gameNumber) {
+      oldEntry = state.winnersHistory.pop();
+    }
+    state.isGameOver = false;
+    state.winnerText = state.winReason = state.winnerSubtext = '';
+
+    const { p1Total, p2Total } = getTotals();
+    const played = state.rounds.length;
+    const reached = p1Total >= TARGET_END_POINTS || p2Total >= TARGET_END_POINTS;
+    const tieAtEnd = played === MAX_ROUNDS && p1Total === p2Total;
+    state.tieBreakerUsed = played > MAX_ROUNDS || tieAtEnd;
+
+    if (played > MAX_ROUNDS || (!tieAtEnd && (reached || played === MAX_ROUNDS))) {
+      finalizeGame(p1Total, p2Total, reached, played, oldEntry && oldEntry.completedAt);
+      message += ` ${state.winnerText}`;
+    } else {
+      createNextRound();
+      const next = state.rounds[state.rounds.length - 1];
+      if (pending && pending.roundNum === next.roundNum) {
+        next.starterIndex = pending.starterIndex;
+        next.queen = pending.queen;
+      }
+      message += ` ${state.players[next.starterIndex].name} starts Round ${next.roundNum}.`;
+    }
+    saveState();
+    rerender();
+    showToast(message, 'success');
+    if (autoVoiceToggle.checked) speakStatus();
+  }
+
+  // Re-draws the board without losing points typed but not yet saved
+  function rerender() {
+    const typed = [...scoreTableBody.querySelectorAll('.score-input')].map(i => [i.id, i.value]);
+    const picks = [...scoreTableBody.querySelectorAll('.red-pick')].map(s => [s.dataset.round, s.dataset.want]);
+    render();
+    typed.forEach(([id, value]) => {
+      const el = document.getElementById(id);
+      if (el) el.value = value;
+    });
+    picks.forEach(([n, want]) => {
+      const el = scoreTableBody.querySelector(`.red-pick[data-round="${n}"]`);
+      if (el) el.dataset.want = want;
+    });
+    refreshRedCoin();
+  }
+
+  function roundRowHTML(round, idx, p1Name, p2Name) {
+    const names = [p1Name, p2Name];
+    const editing = editingRound === round.roundNum;
+    const open = !round.completed || editing;
+    const n = round.roundNum;
+    const select = (field, label, options, value) => `
+      <label class="pick"><span class="pick-label">${label}</span>
+        <select class="pick-select" data-field="${field}" data-round="${n}" aria-label="${label}, round ${n}">
+          ${options.map(([v, t]) => `<option value="${v}"${String(v) === String(value) ? ' selected' : ''}>${escapeHTML(t)}</option>`).join('')}
+        </select>
+      </label>`;
+    const coin = i => `<span class="coin coin-sm ${i === 0 ? 'coin-white' : 'coin-black'}"></span>`;
+
+    const starter = open
+      ? select('starterIndex', 'Starts', names.map((t, i) => [i, t]), round.starterIndex)
+      : `<span class="starter-pill ${round.starterIndex === 0 ? 'starter-p1' : 'starter-p2'}">${coin(round.starterIndex)} ${escapeHTML(names[round.starterIndex])}</span>`;
+
+    const hasQueen = round.queen === 0 || round.queen === 1;
+    const picked = hasQueen || round.queen === 'none' ? String(round.queen) : (round.completed ? 'none' : '');
+    const redBox = i => open
+      ? `<label class="red-check"><input type="checkbox" class="red-radio" value="${i}" data-field="queen" data-round="${n}"${picked === String(i) ? ' checked' : ''}> Red coin</label>`
+      : (round.queen === i ? '<span class="queen-tag"><span class="queen-dot"></span> Red coin</span>' : '');
+
+    const score = i => `
+      <td class="text-center col-p${i + 1}">
+        <span class="mobile-player-tag">${coin(i)} ${escapeHTML(names[i])}</span>
+        <div class="score-line">${open
+          ? `<input type="number" inputmode="numeric" id="p${i + 1}-input-${n}" class="score-input" data-round="${n}"
+               min="${MIN_ROUND_POINTS}" max="${MAX_ROUND_POINTS}" value="${editing ? (i ? round.p2Score : round.p1Score) : 0}"
+               aria-label="${escapeHTML(names[i])} round ${n} points">`
+          : `<span class="recorded-score-val">${i ? round.p2Score : round.p1Score}</span>`}
+        ${redBox(i)}</div>
+        ${open && i === 0 ? `<span class="red-pick" data-round="${n}" data-want="${picked}" hidden></span>` : ''}
+      </td>`;
+
+    const button = (act, text, cls) => `<button type="button" class="btn ${cls}" data-act="${act}" data-round="${n}" data-index="${idx}">${text}</button>`;
+    const action = editing
+      ? button('save', 'Save changes', 'btn-save-round') + button('cancel', 'Cancel', 'btn-edit')
+      : round.completed
+        ? '<span class="status-recorded">✓ Recorded</span>' + button('edit', 'Edit', 'btn-edit')
+        : button('end', `✓ End Round ${n}`, 'btn-save-round');
+
+    return `
+      <td class="col-round">${n > MAX_ROUNDS ? `Round ${n} (Tie-Breaker)` : `Round ${n}`}</td>
+      <td class="col-starter">${starter}</td>
+      ${score(0)}
+      ${score(1)}
+      <td class="text-right col-action"><div class="row-actions">${action}</div></td>`;
+  }
+
+  scoreTableBody.addEventListener('click', e => {
+    const btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    const n = Number(btn.dataset.round);
+    if (btn.dataset.act === 'end') submitRoundScores(Number(btn.dataset.index));
+    else if (btn.dataset.act === 'save') saveEdit(n);
+    else {
+      editingRound = btn.dataset.act === 'edit' ? n : null;
+      rerender();
+    }
+  });
+
+  scoreTableBody.addEventListener('change', e => {
+    const el = e.target.closest('.pick-select, .red-radio');
+    if (!el) return;
+    if (el.dataset.field === 'queen') {
+      scoreTableBody.querySelector(`.red-pick[data-round="${el.dataset.round}"]`).dataset.want = el.checked ? el.value : '';
+      refreshRedCoin();
+    }
+    // While editing a saved round, choices are applied only on "Save changes"
+    const n = Number(el.dataset.round);
+    const round = state.rounds.find(r => r.roundNum === n);
+    if (!round || round.completed) return;
+    round[el.dataset.field] = redValue(el);
+    saveState();
+    rerender();
+  });
+
+  scoreTableBody.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || !e.target.matches('.score-input')) return;
+    e.preventDefault();
+    const n = Number(e.target.dataset.round);
+    if (editingRound === n) saveEdit(n);
+    else submitRoundScores(state.rounds.findIndex(r => r.roundNum === n));
+  });
+
+  scoreTableBody.addEventListener('focusin', e => {
+    if (e.target.matches('.score-input')) e.target.select();
+  });
+
+  function finalizeGame(p1Total, p2Total, reachedTarget, roundsPlayed, previousTime) {
+    state.isGameOver = true;
+    const p1Name = state.players[0].name;
+    const p2Name = state.players[1].name;
+
+    const reasonLabel = reachedTarget
+      ? `Reached ${TARGET_END_POINTS}+ Pts`
+      : (roundsPlayed > MAX_ROUNDS ? `Tie-Breaker Round ${roundsPlayed}` : `Completed ${MAX_ROUNDS} Rounds`);
+
+    state.winReason = reasonLabel;
+
+    let winnerName = '';
+    let winnerScore = 0;
+    let runnerUpName = '';
+    let runnerUpScore = 0;
+
+    if (p1Total > p2Total) {
+      state.winnerText = `${p1Name} Wins Game #${state.gameNumber}!`;
+      state.winnerSubtext = `${p1Name} wins with the Highest score (${p1Total} pts vs ${p2Total} pts).`;
+      winnerName = p1Name;
+      winnerScore = p1Total;
+      runnerUpName = p2Name;
+      runnerUpScore = p2Total;
+    } else if (p2Total > p1Total) {
+      state.winnerText = `${p2Name} Wins Game #${state.gameNumber}!`;
+      state.winnerSubtext = `${p2Name} wins with the highest score (${p2Total} pts vs ${p1Total} pts).`;
+      winnerName = p2Name;
+      winnerScore = p2Total;
+      runnerUpName = p1Name;
+      runnerUpScore = p1Total;
+    } else {
+      state.winnerText = `Game #${state.gameNumber} Tied at ${p1Total} Points!`;
+      state.winnerSubtext = `Both ${p1Name} and ${p2Name} finished with ${p1Total} points after Tie-Breaker Round ${roundsPlayed}.`;
+      winnerName = `${p1Name} & ${p2Name} (Tie)`;
+      winnerScore = p1Total;
+      runnerUpName = '—';
+      runnerUpScore = p2Total;
+    }
+
+    const now = new Date();
+    const timeStr = now.toLocaleDateString([], { month: 'short', day: 'numeric' }) +
+      ' ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+    state.winnersHistory.push({
+      gameNumber: state.gameNumber,
+      completedAt: previousTime || timeStr,
+      winnerName,
+      winnerScore,
+      runnerUpName,
+      runnerUpScore,
+      roundsPlayed,
+      reason: reasonLabel
+    });
+  }
+
+  function handleAddGame() {
+    if ('speechSynthesis' in window) {
+      stopVoice();
+    }
+
+    if (state.isGameOver || state.rounds.some(r => r.completed)) {
+      state.gameNumber += 1;
+    }
+
+    editingRound = null;
+    state.rounds = [];
+    state.isGameOver = false;
+    state.tieBreakerUsed = false;
+    state.winnerText = '';
+    state.winReason = '';
+    state.winnerSubtext = '';
+
+    if (state.players.length === MAX_PLAYERS) {
+      createNextRound();
+      saveState();
+      render();
+      showToast(`Game #${state.gameNumber} started! ${state.players[0].name} starts Round 1.`, 'success');
+      if (autoVoiceToggle.checked) {
+        speakStatus(`Starting Game ${state.gameNumber}.`);
+      }
+    } else {
+      saveState();
+      render();
+      showToast(`Ready for Game #${state.gameNumber}. Add 2 players to start.`, 'info');
+      playerNameInput.focus();
+    }
+  }
+
+  addGameBtn.addEventListener('click', handleAddGame);
+  bannerAddGameBtn.addEventListener('click', handleAddGame);
+  tableAddGameBtn.addEventListener('click', handleAddGame);
+
+  function handlePrintWinners() {
+    if (state.winnersHistory.length === 0) {
+      showToast('No completed games in the Winners Table yet. Complete a game first to print.', 'info');
+      return;
+    }
+    window.print();
+  }
+
+  printWinnersBtn.addEventListener('click', handlePrintWinners);
+  tablePrintBtn.addEventListener('click', handlePrintWinners);
+
+  function handleCleanRecord() {
+    if ('speechSynthesis' in window) {
+      stopVoice();
+    }
+
+    editingRound = null;
+    const hasData = state.players.length > 0 || state.rounds.length > 0 || state.winnersHistory.length > 0;
+    if (hasData) {
+      lastCleanedSnapshot = JSON.stringify(state);
+    }
+
+    state = {
+      gameNumber: 1,
+      players: [],
+      rounds: [],
+      isGameOver: false,
+      tieBreakerUsed: false,
+      winnerText: '',
+      winReason: '',
+      winnerSubtext: '',
+      winnersHistory: []
+    };
+
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch (err) {}
+
+    playerNameInput.value = '';
+    render();
+    showToast('All records cleaned and points reset to 0.', 'success', Boolean(lastCleanedSnapshot));
+    playerNameInput.focus();
+  }
+
+  cleanRecordBtn.addEventListener('click', handleCleanRecord);
+  tableCleanBtn.addEventListener('click', handleCleanRecord);
+
+  function render() {
+    headerGameNumber.textContent = state.gameNumber;
+    setupGameNum.textContent = state.gameNumber;
+    tableGameNum.textContent = state.gameNumber;
+
+    const displayMaxRounds = state.tieBreakerUsed ? MAX_ROUNDS + 1 : MAX_ROUNDS;
+    if (roundCapLabel) {
+      roundCapLabel.textContent = state.tieBreakerUsed
+        ? '8 rounds + 1 tie-breaker (Max 9)'
+        : 'Up to 8 rounds (+1 tie-breaker)';
+    }
+
+    const count = state.players.length;
+    playerCountBadge.textContent = `${count} / ${MAX_PLAYERS} Players`;
+
+    if (count >= MAX_PLAYERS) {
+      playerNameInput.disabled = true;
+      playerNameInput.placeholder = '2 Opponents Locked In';
+      addPlayerBtn.disabled = true;
+    } else {
+      playerNameInput.disabled = false;
+      playerNameInput.placeholder = count === 0 ? 'Enter Player 1 Name...' : 'Enter Player 2 Name...';
+      addPlayerBtn.disabled = false;
+    }
+
+    const p1Name = state.players[0] ? state.players[0].name : 'Player 1';
+    const p2Name = state.players[1] ? state.players[1].name : 'Player 2';
+
+    if (state.players[0]) {
+      p1DisplayName.textContent = p1Name;
+      p1DisplayName.classList.remove('empty');
+    } else {
+      p1DisplayName.textContent = 'Waiting...';
+      p1DisplayName.classList.add('empty');
+    }
+    thPlayer1.textContent = p1Name;
+    footP1Name.innerHTML = `<span class="coin coin-sm coin-white"></span> ${escapeHTML(p1Name)}`;
+
+    if (state.players[1]) {
+      p2DisplayName.textContent = p2Name;
+      p2DisplayName.classList.remove('empty');
+    } else {
+      p2DisplayName.textContent = 'Waiting...';
+      p2DisplayName.classList.add('empty');
+    }
+    thPlayer2.textContent = p2Name;
+    footP2Name.innerHTML = `<span class="coin coin-sm coin-black"></span> ${escapeHTML(p2Name)}`;
+
+    const { p1Total, p2Total } = getTotals();
+    p1TotalBadge.textContent = p1Total;
+    p2TotalBadge.textContent = p2Total;
+    footTotal1.textContent = p1Total;
+    footTotal2.textContent = p2Total;
+
+    const completedCount = state.rounds.filter(r => r.completed).length;
+    footStatus.textContent = `${completedCount} / ${displayMaxRounds} Rounds`;
+
+    if (count < MAX_PLAYERS) {
+      currentRoundBadge.textContent = 'R1';
+      matchPhaseLabel.textContent = `Game #${state.gameNumber} • Setup Phase`;
+      starterAnnouncement.textContent = `Add ${MAX_PLAYERS - count} more opponent${MAX_PLAYERS - count > 1 ? 's' : ''} above to begin Round 1`;
+      winnerBanner.classList.remove('show');
+    } else if (state.isGameOver) {
+      const lastRound = state.rounds[state.rounds.length - 1];
+      currentRoundBadge.textContent = `R${lastRound ? lastRound.roundNum : displayMaxRounds}`;
+      matchPhaseLabel.textContent = `Game #${state.gameNumber} • Finished`;
+      starterAnnouncement.textContent = state.winnerText;
+
+      winReasonText.textContent = state.winReason;
+      winnerHeadline.textContent = state.winnerText;
+      winnerSubtext.textContent = state.winnerSubtext;
+      winnerBanner.classList.add('show');
+    } else {
+      winnerBanner.classList.remove('show');
+      const activeRound = state.rounds[state.rounds.length - 1];
+      const starterPlayer = state.players[activeRound.starterIndex];
+      currentRoundBadge.textContent = `R${activeRound.roundNum}`;
+      if (activeRound.roundNum > MAX_ROUNDS) {
+        matchPhaseLabel.textContent = `Game #${state.gameNumber} • Final Tie-Breaker Round ${activeRound.roundNum}`;
+        starterAnnouncement.innerHTML = `<span class="starter-highlight">${escapeHTML(starterPlayer.name)}</span> starts Tie-Breaker Round ${activeRound.roundNum}`;
+      } else {
+        matchPhaseLabel.textContent = `Game #${state.gameNumber} • Round ${activeRound.roundNum} of ${MAX_ROUNDS}`;
+        starterAnnouncement.innerHTML = `<span class="starter-highlight">${escapeHTML(starterPlayer.name)}</span> starts Round ${activeRound.roundNum}`;
+      }
+    }
+
+    // Render Current Game Scorecard Rows
+    if (state.rounds.length === 0) {
+      scoreTableBody.innerHTML = `
+        <tr class="empty-row">
+          <td colspan="5" class="empty-cell">
+            <strong>Scorecard Ready</strong><br />
+            <span style="font-size:0.78rem;">Add Player 1 and Player 2 above to generate Round 1.</span>
+          </td>
+        </tr>
+      `;
+    } else {
+      scoreTableBody.innerHTML = '';
+
+      state.rounds.forEach((round, idx) => {
+        const tr = document.createElement('tr');
+        tr.className = `round-row ${round.completed ? 'completed-row' : 'active-row'}`;
+        tr.innerHTML = roundRowHTML(round, idx, p1Name, p2Name);
+        scoreTableBody.appendChild(tr);
+      });
+    }
+
+    refreshRedCoin();
+    const reds = [0, 1].map(i => state.rounds.filter(r => r.completed && r.queen === i).length);
+    reds.forEach((count, i) => { document.getElementById(`footRed${i + 1}`).textContent = `Red coins: ${count}`; });
+
+    // Render Completed Games Winners Table
+    winnersCountBadge.textContent = `${state.winnersHistory.length} Game${state.winnersHistory.length === 1 ? '' : 's'}`;
+
+    if (state.winnersHistory.length === 0) {
+      winnersTableBody.innerHTML = `
+        <tr class="empty-row">
+          <td colspan="8" class="empty-cell">
+            No completed games yet. Finish 8 rounds or reach 25 points to record a winner here.
+          </td>
+        </tr>
+      `;
+    } else {
+      winnersTableBody.innerHTML = '';
+      state.winnersHistory.forEach(entry => {
+        const tr = document.createElement('tr');
+        tr.className = 'completed-row';
+        const rowMaxRounds = entry.roundsPlayed > MAX_ROUNDS ? entry.roundsPlayed : MAX_ROUNDS;
+        tr.innerHTML = `
+          <td style="font-weight:800;color:var(--wood-900);">Game #${entry.gameNumber}</td>
+          <td style="font-size:0.78rem;color:var(--text-muted);">${escapeHTML(entry.completedAt)}</td>
+          <td>
+            <span class="winner-chip">🏆 ${escapeHTML(entry.winnerName)}</span>
+          </td>
+          <td class="text-center" style="font-weight:900;color:#15803d;font-size:0.95rem;">${entry.winnerScore} pts</td>
+          <td style="font-weight:600;">${escapeHTML(entry.runnerUpName)}</td>
+          <td class="text-center" style="font-weight:700;color:var(--text-muted);">${entry.runnerUpScore} pts</td>
+          <td class="text-center" style="font-weight:700;">${entry.roundsPlayed} / ${rowMaxRounds}</td>
+          <td style="font-size:0.78rem;font-weight:600;">${escapeHTML(entry.reason)}</td>
+        `;
+        winnersTableBody.appendChild(tr);
+      });
+    }
+  }
+
+  function escapeHTML(str) {
+    const div = document.createElement('div');
+    div.textContent = String(str);
+    return div.innerHTML;
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    loadState();
+    render();
+    if (state.players.length < MAX_PLAYERS) {
+      playerNameInput.focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>
